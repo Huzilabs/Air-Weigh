@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air-Weigh® Product Selection Tool</title>
+    <style>
+        :root {
+            --primary-blue: #003087;
+            --secondary-gray: #333333;
+            --accent-gold: #FFC107;
+            --light-gray: #F8FAFC;
+            --white: #FFFFFF;
+            --shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+        }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--light-gray);
+            color: var(--secondary-gray);
+            line-height: 1.6;
+        }
+        header {
+            text-align: center;
+            padding: 10px 0;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            background-image: linear-gradient(rgba(0, 48, 135, 0.8), rgba(0, 48, 135, 0.8)), url('https://via.placeholder.com/1000x200?text=Truck+Background');
+            background-size: cover;
+            background-position: center;
+        }
+        header img {
+            max-width: 200px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 2.04rem;
+            margin: 0;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+        .intro {
+            background-color: var(--white);
+            padding: 10px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.9775rem;
+            border: 1px solid #E2E8F0;
+        }
+        .intro p {
+            margin: 0;
+            color: var(--secondary-gray);
+        }
+        .intro p strong {
+            color: var(--primary-blue);
+        }
+        .combined-container {
+            background-color: var(--white);
+            padding: 10px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #E2E8F0;
+            box-sizing: border-box;
+        }
+        .combined-container p {
+            margin: 0 0 8px 0;
+            color: var(--secondary-gray);
+            font-size: 0.85rem;
+        }
+        .search-input-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .combined-container input {
+            padding: 8px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            font-size: 0.765rem;
+            width: 180px;
+            transition: var(--transition);
+        }
+        .combined-container input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 48, 135, 0.1);
+        }
+        .combined-container button {
+            padding: 8px 16px;
+            font-size: 0.765rem;
+            background: linear-gradient(135deg, var(--accent-gold), #FFB300);
+            color: var(--secondary-gray);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .combined-container button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        .combined-container button:hover::after {
+            left: 100%;
+        }
+        .combined-container button:hover {
+            background: linear-gradient(135deg, #FFB300, #FFA000);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .combined-container button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        .search-input-group a {
+            display: inline-block;
+            padding: 8px 12px;
+            background: linear-gradient(135deg, var(--accent-gold), #FFB300);
+            color: var(--secondary-gray);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.68rem;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-sizing: border-box;
+            white-space: nowrap;
+        }
+        .search-input-group a::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        .search-input-group a:hover::after {
+            left: 100%;
+        }
+        .search-input-group a:hover {
+            background: linear-gradient(135deg, #FFB300, #FFA000);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .search-input-group a:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        .question-container {
+            background-color: var(--white);
+            padding: 10px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+            border: 1px solid #E2E8F0;
+        }
+        .question-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        .question {
+            font-size: 1.105rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .option {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+        }
+        .option input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--accent-gold);
+            transform: scale(1.3);
+        }
+        .option label {
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .option label:hover {
+            color: var(--primary-blue);
+        }
+        .loadmaxx-compatibility {
+            font-size: 0.68rem;
+            color: #6B7280;
+        }
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--accent-gold), #FFB300);
+            color: var(--secondary-gray);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+        button:hover::after {
+            left: 100%;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #FFB300, #FFA000);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        button:disabled {
+            background: #CBD5E1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        #reset-button, #back-button {
+            background: linear-gradient(135deg, var(--primary-blue), #002171);
+            color: var(--white);
+            margin: 20px 10px;
+            display: inline-block;
+        }
+        #reset-button:hover, #back-button:hover {
+            background: linear-gradient(135deg, #002171, #00144F);
+        }
+        .button-group {
+            text-align: center;
+        }
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: var(--white);
+            border: 2px solid var(--primary-blue);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        #result .result-label {
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        #result a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #result a:hover {
+            text-decoration: underline;
+        }
+        #result em {
+            font-weight: bold;
+        }
+        #dealer-question {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: var(--white);
+            border: 2px solid var(--accent-gold);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            font-size: 0.7225rem;
+        }
+        .question-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .question-group .question-column {
+            flex: 1;
+            min-width: 180px;
+        }
+        #dealer-question .question {
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        #dealer-question .option {
+            margin: 6px 0;
+        }
+        #dealer-question .option label {
+            font-size: 0.765rem;
+        }
+        #dealer-question button {
+            padding: 8px 16px;
+            font-size: 0.7225rem;
+        }
+        #pin-input input {
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            font-size: 0.7225rem;
+            width: 140px;
+            transition: var(--transition);
+            box-sizing: border-box;
+        }
+        #pin-input input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 48, 135, 0.1);
+        }
+        #pin-error, #pin-success {
+            color: #DC2626;
+            margin-top: 8px;
+            font-weight: 500;
+            font-size: 0.7225rem;
+        }
+        #pin-success {
+            color: var(--primary-blue);
+        }
+        footer {
+            text-align: center;
+            padding: 10px 0;
+            margin-top: 40px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            font-size: 0.765rem;
+        }
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.53rem;
+            }
+            .intro, .question-container, #result, #dealer-question, .combined-container {
+                padding: 8px;
+            }
+            .combined-container p {
+                font-size: 0.765rem;
+            }
+            .search-input-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .combined-container input, .combined-container button, .search-input-group a {
+                width: 100%;
+                padding: 8px;
+                box-sizing: border-box;
+            }
+            .question-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .question-group .question-column {
+                width: 100%;
+                min-width: unset;
+                flex: none;
+            }
+            #pin-input input {
+                width: 100%;
+                max-width: 140px;
+                box-sizing: border-box;
+            }
+            #pin-input button {
+                width: 100%;
+                margin-top: 8px;
+                box-sizing: border-box;
+            }
+            #dealer-question button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            #reset-button, #back-button {
+                margin: 10px 5px;
+                width: calc(50% - 10px);
+                box-sizing: border-box;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <img src="https://www.air-weigh.com/wp-content/uploads/2023/12/air-weigh-logo.png" alt="Air-Weigh Logo">
+        <h1>Air-Weigh® Product Selection Tool</h1>
+    </header>
+    <div class="intro">
+        <p>Find the perfect onboard scale solution for your truck or trailer. Air-Weigh's innovative technology allows drivers to bypass in-ground scales with accurate, reliable weight measurements directly from your vehicle. Use the search bar below to find a part by number or answer the questions to select the right components for your needs.</p>
+    </div>
+   <div class="combined-container">
+    <p>For pricing and description only, enter part number here.</p>
+    <div class="search-input-group">
+        <input type="text" id="part-search" placeholder="Enter Part Number" maxlength="10">
+        <button id="search-button">Search</button>
+        <a href="https://www.air-weigh.com/iweigh/">iWeigh Information</a>
+        <a href="https://www.air-weigh.com/quickweigh/">QuickWeigh Information</a>
+        <a href="https://www.air-weigh.com/installation-manuals/">Installation Manuals</a>
+    </div>
+</div>
+    <div id="questionnaire"></div>
+    <div class="button-group">
+        <button id="back-button">Back</button>
+        <button id="reset-button">Reset</button>
+    </div>
+    <div id="result"></div>
+    <div id="dealer-question"></div>
+    <footer>
+        <p>© 2025 Air-Weigh | On-Board Truck Scales for Precision Weighing | <a href="https://www.air-weigh.com">www.air-weigh.com</a></p>
+    </footer>
+    <script>
+        const parts = [
+            // iWeigh Parts
+            { partNumber: "503001", description: "iWeigh® Module - No Air Ports, For Mechanical Suspensions, Includes Module", price: 350.00 },
+            { partNumber: "504001", description: "iWeighMaxx® Module - No Air Ports, For Mechanical Suspensions, Includes Module, LoadMaxx® Compatible", price: 650.00 },
+            { partNumber: "503101", description: "iWeigh® Module - 1 Air Sensor Port, Includes Module", price: 495.00 },
+            { partNumber: "504101", description: "iWeighMaxx® Module - 1 Air Sensor Port, Includes Module, LoadMaxx® Compatible", price: 795.00 },
+            { partNumber: "503201", description: "iWeigh® Module - 2 Air Sensor Port, Includes Module", price: 595.00 },
+            { partNumber: "504201", description: "iWeighMaxx® Module - 2 Air Sensor Port, Includes Module, LoadMaxx® Compatible", price: 895.00 },
+            { partNumber: "503301", description: "iWeigh® Module - 3 Air Sensor Port, Includes Module", price: 730.00 },
+            { partNumber: "504301", description: "iWeighMaxx® Module - 3 Air Sensor Port, Includes Module, LoadMaxx® Compatible", price: 995.00 },
+            { partNumber: "553002", description: "iWeigh® Scale Kit - Trailer, For Mechanical Suspensions, Includes 2 Axle Sensors, Cables", price: 1604.00 },
+            { partNumber: "553102", description: "iWeigh® Scale Kit - Trailer, 1 Air Sensor Port, 3-5 Foot ABS T-Breakout Power Connection, 10 Foot 1/4\" Air Line, iWeigh® Mounting Kit", price: 600.00 },
+            { partNumber: "553103", description: "iWeigh® Scale Kit - Trailer, 1 Air Sensor Port, Non-ABS, 10 Foot 1/4\" Air Line, iWeigh® Mounting Kit", price: 567.50 },
+            { partNumber: "554102", description: "iWeighMaxx® Scale Kit - Trailer, 1 Air Sensor Port, 3 Foot ABS T-Breakout Power Conn., 10 Foot 1/4\" Air Line, Mounting Kit, LoadMaxx® Compatible", price: 900.00 },
+            { partNumber: "52110", description: "Air Line - 1/4\", 10 Feet", price: 10.00 },
+            { partNumber: "52115", description: "Air Line - 1/4\", 15 Feet", price: 20.00 },
+            { partNumber: "52125", description: "Air Line - 1/4\", 25 Feet", price: 32.00 },
+            { partNumber: "52130", description: "Air Line - 1/4\", 30 Feet", price: 42.00 },
+            { partNumber: "52220", description: "Air Kit - Fittings, 1/4\" NPT Male, 1/4\" NPT T-Fitting", price: 26.00 },
+            { partNumber: "52310", description: "Sensor Kit - Mechanical Suspension, Trailer, Includes 2 Sensors, 2 Bracket Sets", price: 985.00 },
+            { partNumber: "52320", description: "Sensor Kit - Mechanical Suspension, Steer, Includes Sensor, Welded Bracket, Cover", price: 725.00 },
+            { partNumber: "52330", description: "Sensor Kit - Mechanical Suspension, Steer - MFS+, Includes Sensor, Welded Bracket, Cover", price: 750.00 },
+            { partNumber: "52340", description: "Sensor Kit - Mechanical Suspension, Drive - Hendrickson Walking Beam, Includes 2 Sensors, 2 Bracket Sets, Cover", price: 1390.00 },
+            { partNumber: "52350", description: "Sensor Kit - Mechanical Suspension, Drive - Mack Camelback, Includes Sensor, Bracket, Cover", price: 950.00 },
+            { partNumber: "52360", description: "Sensor Kit - Mechanical Suspension, Drive - T-Ride®, mRIDE™, TufTrac®, Leaf Spring, Includes Sensor, Bracket, Cover", price: 850.00 },
+            { partNumber: "52400", description: "Extension Cable - 2 Wire (Power & Ground), .180 bullets + Blunt Cut, 25 Feet", price: 87.00 },
+            { partNumber: "52410", description: "Extension Cable - Mechanical Suspension Sensor, 10 Feet", price: 45.00 },
+            { partNumber: "52415", description: "Extension Cable - Mechanical Suspension Sensor, 15 Feet", price: 51.00 },
+            { partNumber: "52425", description: "Extension Cable - Mechanical Suspension Sensor, 25 Feet", price: 79.00 },
+            { partNumber: "52600", description: "iWeigh® Cable - Trailer, Includes Power, Ground, .180 bullets, No ABS, 1 Foot", price: 33.00 },
+            { partNumber: "52603", description: "iWeigh® Adapter - Trailer, 5 Foot Power/Ground from ABS T-Breakout to iWeigh® module", price: 21.50 },
+            { partNumber: "52613", description: "iWeigh® Adapter - Trailer, 5 Foot Power/Ground from ABS T-Breakout to iWeigh® module, 1 Mechanical Suspension Sensor", price: 50.00 },
+            { partNumber: "52623", description: "iWeigh® Adapter - Trailer, 5 Foot Power/Ground from ABS T-Breakout to iWeigh® module, 2 Mechanical Suspension Sensors", price: 60.00 },
+            { partNumber: "52633", description: "iWeigh® Adapter - Trailer, 5 Foot Power/Ground from ABS T-Breakout to iWeigh® module, 3 Mechanical Suspension Sensors", price: 70.00 },
+            { partNumber: "52643", description: "iWeigh® Adapter - Trailer, 5 Foot Power/Ground from ABS T-Breakout to iWeigh® module, 4 Mechanical Suspension Sensors", price: 80.00 },
+            { partNumber: "52701", description: "iWeigh® Power Connector - RP1226 Plug Connector (Power, Ground, SAE J1939 CAN Hi/Lo)", price: 75.00 },
+            { partNumber: "52720", description: "ABS T-Breakout - Trailer ABS Plug-in Power/Ground for iWeigh®", price: 44.00 },
+            { partNumber: "527000", description: "iWeigh® Cable - Truck, 15 Foot (Power, Ground, SAE J1939 CAN Hi/Lo), Blunt Cut, No Mechanical Suspension Sensors", price: 62.00 },
+            { partNumber: "527001", description: "iWeigh® Cable - Truck, 15 Foot (Power, Ground, SAE J1939 CAN Hi/Lo), Blunt Cut, 1 Mechanical Suspension Sensor", price: 67.00 },
+            { partNumber: "527002", description: "iWeigh® Cable - Truck, 15 Foot (Power, Ground, SAE J1939 CAN Hi/Lo), Blunt Cut, 2 Mechanical Suspension Sensors", price: 72.00 },
+            { partNumber: "527003", description: "iWeigh® Cable - Truck, 15 Foot (Power, Ground, SAE J1939 CAN Hi/Lo), Blunt Cut, 3 Mechanical Suspension Sensors", price: 77.00 },
+            { partNumber: "527004", description: "iWeigh® Cable - Truck, 15 Foot (Power, Ground, SAE J1939 CAN Hi/Lo), Blunt Cut, 4 Mechanical Suspension Sensors", price: 82.00 },
+            { partNumber: "527050", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 5 Foot, Calculated Steer", price: 68.00 },
+            { partNumber: "527051", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 5 Foot, 1 Mechanical Sensor, 1 Foot Lead", price: 71.00 },
+            { partNumber: "527052", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 5 Foot, 2 Mechanical Sensors, 1 Foot Lead", price: 74.00 },
+            { partNumber: "527053", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 5 Foot, 3 Mechanical Sensors, 1 Foot Lead", price: 77.00 },
+            { partNumber: "527054", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 5 Foot, 4 Mechanical Sensors, 1 Foot Lead", price: 80.00 },
+            { partNumber: "527150", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 15 Foot, Calculated Steer", price: 73.00 },
+            { partNumber: "527151", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 15 Foot, 1 Mechanical Sensor, 1 Foot Lead", price: 76.00 },
+            { partNumber: "527152", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 15 Foot, 2 Mechanical Sensors, 1 Foot Lead", price: 79.00 },
+            { partNumber: "527153", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 15 Foot, 3 Mechanical Sensors, 1 Foot Lead", price: 82.00 },
+            { partNumber: "527154", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 15 Foot, 4 Mechanical Sensors, 1 Foot Lead", price: 115.00 },
+            { partNumber: "527250", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 25 Foot, Calculated Steer", price: 80.00 },
+            { partNumber: "527251", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 25 Foot, 1 Mechanical Sensor, 1 Foot Lead", price: 85.00 },
+            { partNumber: "527252", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 25 Foot, 2 Mechanical Sensors, 1 Foot Lead", price: 88.00 },
+            { partNumber: "527253", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 25 Foot, 3 Mechanical Sensors, 1 Foot Lead", price: 91.00 },
+            { partNumber: "527254", description: "iWeigh® Power Extension - For Truck, iWeigh® to RP1226 Connector, 25 Foot, 4 Mechanical Sensors, 1 Foot Lead", price: 115.00 },
+            { partNumber: "52825", description: "Cable Ties - 7 inch, Nylon, 25 pieces", price: 3.50 },
+            { partNumber: "52820", description: "Mounting Kit - iWeigh® Module, Includes Bracket Only", price: 49.00 },
+            { partNumber: "52821", description: "Mounting Kit - iWeigh® Module, Not for Bracket", price: 3.50 },
+            { partNumber: "111-0024", description: "M/T ride, TufTrac, Single Rear Leaf Spring, F650/750 Installation Jig (reusable)", price: 108.00 },
+            { partNumber: "111-0023", description: "Walking Beam Installation Jig (reusable)", price: 271.00 },
+            { partNumber: "54300110", description: "iWeigh® Scale Kit - Truck, Air Drive, Single Height Control, Calculated Steer, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot", price: 722.50 },
+            { partNumber: "54300120", description: "iWeigh® Scale Kit - Truck, Air Drive, Dual Height Control, Calculated Steer, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot", price: 884.00 },
+            { partNumber: "54351110", description: "iWeigh® Scale Kit - Truck, Air Drive, Single Height Control, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot", price: 1498.00 },
+            { partNumber: "54351120", description: "iWeigh® Scale Kit - Truck, Air Drive, Dual Height Control, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot (x2)", price: 1701.50 },
+            { partNumber: "54351512", description: "iWeigh® Scale Kit - Truck, T-Ride®, mRIDE™, TufTrac®, Leaf Spring Drive, Deflection Sensor w/25 Foot Extension Cable, Welded Bracket, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot", price: 2224.00 },
+            { partNumber: "54351513", description: "iWeigh® Scale Kit - Truck, Mack Camelback Drive, Deflection Sensor w/25 Foot Extension Cable, Welded Bracket, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot", price: 2328.00 },
+            { partNumber: "54351524", description: "iWeigh® Scale Kit - Truck, Dual Walking Beam Drive, Deflection Sensor w/(2x) 25 Foot Extension Cables, Welded Bracket, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot", price: 2901.00 },
+            { partNumber: "54400110", description: "iWeighMaxx® Scale Kit - Truck, Air Drive, Single Height Control, Calculated Steer, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot, LoadMaxx® Compatible", price: 1022.50 },
+            { partNumber: "54400120", description: "iWeighMaxx® Scale Kit - Truck, Air Drive, Dual Height Control, Calculated Steer, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot, LoadMaxx® Compatible", price: 1184.00 },
+            { partNumber: "54451110", description: "iWeighMaxx® Scale Kit - Truck, Air Drive, Single Height Control, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot, LoadMaxx® Compatible", price: 1798.00 },
+            { partNumber: "54451120", description: "iWeighMaxx® Scale Kit - Truck, Air Drive, Dual Height Control, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot, Air Line, 25 Foot (x2), LoadMaxx® Compatible", price: 2001.50 },
+            { partNumber: "54451512", description: "iWeighMaxx® Scale Kit - Truck, T-Ride®, mRIDE™, TufTrac®, Leaf Spring Drive, Deflection Sensor w/25 Foot Extension Cable, Welded Bracket, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot, LoadMaxx® Compatible", price: 2524.00 },
+            { partNumber: "54451513", description: "iWeighMaxx® Scale Kit - Truck, Mack Camelback Drive, Deflection Sensor w/25 Foot Extension Cable, Welded Bracket, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot, LoadMaxx® Compatible", price: 2628.00 },
+            { partNumber: "54451524", description: "iWeighMaxx® Scale Kit - Truck, Dual Walking Beam Drive, Deflection Sensor w/(2x) 25 Foot Extension Cables, Welded Bracket, Leaf Spring Steer, Deflection Sensor w/15 Foot Extension Cable, Welded Bracket, RP1226 Power Connector, 25 Foot, LoadMaxx® Compatible", price: 3201.00 },
+            // QuickWeigh Parts
+            { partNumber: "QW2", description: "QuickWeigh Scale Kit, Power Extension Cable 25 Feet, Blunt Cut, Air Line 25 Feet, Mounting Bracket Kit, Air Fittings Kit, Mounting Hardware Kit", price: 314.00 },
+            { partNumber: "QW1", description: "Scale Kit, QuickWeigh, Module Only, Mounting Hardware Kit", price: 261.00 },
+            { partNumber: "QW A50", description: "Air Line Kit, QuickWeigh, 25 Feet, Zip Ties", price: 49.00 },
+            { partNumber: "QW A51", description: "Power Cable Extension, QuickWeigh, 25 Feet, Connectors Solder N Seal, Zip Ties", price: 60.00 },
+            { partNumber: "QW A52", description: "Mounting Bracket Kit, QuickWeigh", price: 56.00 },
+            { partNumber: "QW A53", description: "Air Fittings Kit, QuickWeigh, Connector, 1/4\" Male Tee Street 14NPT", price: 71.00 },
+            { partNumber: "QW A54", description: "ABS T-Breakout Kit, QuickWeigh, Includes Power Extension Cable, 25 Feet, Zip Ties", price: 99.00 },
+            { partNumber: "QW A55", description: "Mounting Hardware Kit, QuickWeigh", price: 13.00 }
+        ];
+        let answers = { mountingHardware: false, installJig: false };
+        let answerHistory = [];
+        let isDealer = false;
+        let dealerDiscount = 0.75; // Default to 25% off
+        let isDealerSelected = null;
+        let currentPart = null;
+        let systemType = null; // iWeigh or QuickWeigh
+        const correctPins = ["1350", "1697", "1804", "5800", "8900"];
+        const questions = [
+            // First question - System selection
+            {
+                id: "systemType",
+                text: "Do you need an iWeigh® or QuickWeigh® system?",
+                options: [
+                    { value: "iWeigh", text: "iWeigh® System" },
+                    { value: "QuickWeigh", text: "QuickWeigh® System" }
+                ]
+            },
+            // iWeigh questions (only shown if iWeigh is selected)
+            {
+                id: "productType",
+                text: "What type of product are you looking for?",
+                options: [
+                    { value: "iWeighModule", text: "iWeigh® Module" },
+                    { value: "iWeighMaxxModule", text: "iWeighMaxx® Module <span class='loadmaxx-compatibility'>(Choose iWeighMaxx® for LoadMaxx® compatibility.)</span>" },
+                    { value: "ScaleKit", text: "Scale Kit (Trailer or Truck/Tractor)" },
+                    { value: "Accessory", text: "Accessory (Cables, Air Lines, Sensors, etc.)" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh"
+            },
+            {
+                id: "airPorts",
+                text: "How many air sensor ports do you need?",
+                options: [
+                    { value: "NoAirPorts", text: "No Air Ports" },
+                    { value: "1AirPort", text: "1 Air Sensor Port" },
+                    { value: "2AirPorts", text: "2 Air Sensor Ports" },
+                    { value: "3AirPorts", text: "3 Air Sensor Ports" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && ["iWeighModule", "iWeighMaxxModule"].includes(answers.productType)
+            },
+            {
+                id: "vehicleType",
+                text: "Is this for a Trailer or a Truck/Tractor?",
+                options: [
+                    { value: "Trailer", text: "Trailer" },
+                    { value: "Truck", text: "Truck/Tractor" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit"
+            },
+            {
+                id: "trailerSuspension",
+                text: "Is it for a mechanical suspension or air sensor port?",
+                options: [
+                    { value: "Mechanical", text: "Mechanical Suspension" },
+                    { value: "AirSensor", text: "1 Air Sensor Port" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit" && answers.vehicleType === "Trailer"
+            },
+            {
+                id: "trailerABS",
+                text: "Does it need ABS compatibility?",
+                options: [
+                    { value: "ABS", text: "Yes, ABS T-Breakout" },
+                    { value: "NonABS", text: "No, Non-ABS" },
+                    { value: "LoadMaxx", text: "LoadMaxx® Compatible <span class='loadmaxx-compatibility'>(Choose iWeighMaxx® for LoadMaxx® compatibility.)</span>" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit" && answers.vehicleType === "Trailer" && answers.trailerSuspension === "AirSensor"
+            },
+            {
+                id: "driveSuspension",
+                text: "What is the drive suspension type?",
+                options: [
+                    { value: "AirDrive", text: "Air Drive" },
+                    { value: "TRide", text: "T-Ride®, mRIDE™, TufTrac®, Leaf Spring" },
+                    { value: "MackCamelback", text: "Mack Camelback" },
+                    { value: "DualWalkingBeam", text: "Walking Beam / HaulMaxx" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit" && answers.vehicleType === "Truck"
+            },
+            {
+                id: "heightControl",
+                text: "Single or Dual Height Control?",
+                options: [
+                    { value: "Single", text: "Single Height Control" },
+                    { value: "Dual", text: "Dual Height Control" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit" && answers.vehicleType === "Truck" && answers.driveSuspension === "AirDrive"
+            },
+            {
+                id: "steerType",
+                text: "Is the steer axle calculated or leaf spring with a deflection sensor?",
+                options: [
+                    { value: "CalculatedSteer", text: "Calculated Steer <span style='font-size: 80%;'>(Does NOT move the 5th wheel)</span>" },
+                    { value: "LeafSpringSteer", text: "Leaf Spring Steer" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit" && answers.vehicleType === "Truck" && (answers.driveSuspension !== "AirDrive" || answers.heightControl)
+            },
+            {
+                id: "bracketType",
+                text: "Bracket Type",
+                options: [
+                    { value: "Welded", text: "Welded Bracket" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit" && answers.vehicleType === "Truck" && answers.steerType === "LeafSpringSteer"
+            },
+            {
+                id: "scaleType",
+                text: "iWeigh® or iWeighMaxx®?",
+                options: [
+                    { value: "iWeigh", text: "iWeigh®" },
+                    { value: "iWeighMaxx", text: "iWeighMaxx® <span class='loadmaxx-compatibility'>(Choose iWeighMaxx® for LoadMaxx® compatibility.)</span>" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "ScaleKit" && answers.vehicleType === "Truck"
+            },
+            {
+                id: "accessoryType",
+                text: "What type of accessory?",
+                options: [
+                    { value: "AirLine", text: "Air Line" },
+                    { value: "AirKit", text: "Air Kit" },
+                    { value: "SensorKit", text: "Sensor Kit" },
+                    { value: "ExtensionCable", text: "Extension Cable" },
+                    { value: "iWeighCableAdapter", text: "iWeigh® Cable/Adapter" },
+                    { value: "PowerConnectorExtension", text: "iWeigh® Power Connector/Extension" },
+                    { value: "ABSBreakout", text: "ABS T-Breakout" },
+                    { value: "CableTies", text: "Cable Ties" },
+                    { value: "MountingKit", text: "Mounting Kit" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory"
+            },
+            {
+                id: "airLineLength",
+                text: "What is the length of the air line?",
+                options: [
+                    { value: "10Feet", text: "10 Feet" },
+                    { value: "15Feet", text: "15 Feet" },
+                    { value: "25Feet", text: "25 Feet" },
+                    { value: "30Feet", text: "30 Feet" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "AirLine"
+            },
+            {
+                id: "sensorKitType",
+                text: "What type of sensor kit?",
+                options: [
+                    { value: "Trailer", text: "Trailer" },
+                    { value: "Steer", text: "Steer" },
+                    { value: "DriveHendrickson", text: "Drive - Hendrickson Walking Beam / HaulMaxx" },
+                    { value: "DriveMack", text: "Drive - Mack Camelback" },
+                    { value: "DriveTRide", text: "Drive - T-Ride®, mRIDE™, TufTrac®, Leaf Spring" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "SensorKit"
+            },
+            {
+                id: "steerSensorBracket",
+                text: "What type of bracket for the steer sensor kit?",
+                options: [
+                    { value: "Welded", text: "Welded Bracket" },
+                    { value: "WeldedMFS", text: "Welded Bracket (MFS+)" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "SensorKit" && answers.sensorKitType === "Steer"
+            },
+            {
+                id: "extensionCableType",
+                text: "What type of extension cable?",
+                options: [
+                    { value: "2Wire", text: "2 Wire (Power & Ground)" },
+                    { value: "MechanicalSensor", text: "Mechanical Suspension Sensor" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "ExtensionCable"
+            },
+            {
+                id: "extensionCableLength",
+                text: "What is the length of the extension cable?",
+                options: [
+                    { value: "10Feet", text: "10 Feet" },
+                    { value: "15Feet", text: "15 Feet" },
+                    { value: "25Feet", text: "25 Feet" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "ExtensionCable" && answers.extensionCableType === "MechanicalSensor"
+            },
+            {
+                id: "cableAdapterSensors",
+                text: "How many mechanical suspension sensors for the cable/adapter?",
+                options: [
+                    { value: "NoSensors", text: "No Sensors" },
+                    { value: "1Sensor", text: "1 Sensor" },
+                    { value: "2Sensors", text: "2 Sensors" },
+                    { value: "3Sensors", text: "3 Sensors" },
+                    { value: "4Sensors", text: "4 Sensors" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "iWeighCableAdapter"
+            },
+            {
+                id: "cableAdapterABS",
+                text: "Does the cable/adapter need ABS compatibility?",
+                options: [
+                    { value: "ABS", text: "Yes, ABS T-Breakout" },
+                    { value: "NoABS", text: "No ABS" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "iWeighCableAdapter" && answers.cableAdapterSensors === "NoSensors"
+            },
+            {
+                id: "powerExtensionLength",
+                text: "What is the length of the power extension?",
+                options: [
+                    { value: "5Foot", text: "5 Foot" },
+                    { value: "15Foot", text: "15 Foot" },
+                    { value: "25Foot", text: "25 Foot" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "PowerConnectorExtension"
+            },
+            {
+                id: "powerExtensionSensors",
+                text: "How many mechanical sensors for the power extension?",
+                options: [
+                    { value: "CalculatedSteer", text: "Calculated Steer" },
+                    { value: "1Sensor", text: "1 Sensor" },
+                    { value: "2Sensors", text: "2 Sensors" },
+                    { value: "3Sensors", text: "3 Sensors" },
+                    { value: "4Sensors", text: "4 Sensors" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "PowerConnectorExtension"
+            },
+            {
+                id: "mountingKitType",
+                text: "What type of mounting kit?",
+                options: [
+                    { value: "BracketHardware", text: "Includes Bracket & Bracket Mounting Hardware" },
+                    { value: "HardwareOnly", text: "Mounting Hardware Only, Not for Bracket" }
+                ],
+                condition: (answers) => answers.systemType === "iWeigh" && answers.productType === "Accessory" && answers.accessoryType === "MountingKit"
+            },
+            // QuickWeigh questions (only shown if QuickWeigh is selected)
+            {
+                id: "quickWeighType",
+                text: "Would you like a QuickWeigh® Scale or Accessory?",
+                options: [
+                    { value: "Scale", text: "QuickWeigh® Scale" },
+                    { value: "Accessory", text: "QuickWeigh® Accessory" }
+                ],
+                condition: (answers) => answers.systemType === "QuickWeigh"
+            },
+            {
+                id: "quickWeighScaleType",
+                text: "What type of QuickWeigh® scale kit?",
+                options: [
+                    { value: "CompleteKit", text: "Complete Scale Kit (Includes Power Cable, Air Line, Mounting Hardware)" },
+                    { value: "ModuleOnly", text: "Module Only with Mounting Hardware" }
+                ],
+                condition: (answers) => answers.systemType === "QuickWeigh" && answers.quickWeighType === "Scale"
+            },
+            {
+                id: "quickWeighAccessoryType",
+                text: "What type of QuickWeigh® accessory?",
+                options: [
+                    { value: "AirLineKit", text: "Air Line Kit (25 Feet, Zip Ties)" },
+                    { value: "AirFittingsKit", text: "Air Fittings Kit (Includes 1/4\" Male Tee Street 14NPT)" },
+                    { value: "PowerCableExtension", text: "Power Cable Extension (25 Feet, Connectors, Solder N Seal, Zip Ties)" },
+                    { value: "ABSBreakout", text: "ABS T-Breakout Kit (Includes Power Extension Cable, 25 Feet, Zip Ties)" },
+                    { value: "MountingHardware", text: "Mounting Hardware Kit" }
+                ],
+                condition: (answers) => answers.systemType === "QuickWeigh" && answers.quickWeighType === "Accessory"
+            }
+        ];
+        // Initialize search functionality
+        document.getElementById("search-button").onclick = () => {
+            const partNumber = document.getElementById("part-search").value.trim();
+            const questionnaire = document.getElementById("questionnaire");
+            const resultDiv = document.getElementById("result");
+            const dealerQuestionDiv = document.getElementById("dealer-question");
+            if (partNumber) {
+                const part = parts.find(p => p.partNumber.toLowerCase() === partNumber.toLowerCase());
+                if (part) {
+                    // Clear questionnaire and reset state
+                    questionnaire.innerHTML = "";
+                    answers = { mountingHardware: false, installJig: false };
+                    answerHistory = [];
+                    isDealer = false;
+                    dealerDiscount = 0.75;
+                    isDealerSelected = null;
+                    systemType = part.partNumber.startsWith("QW") ? "QuickWeigh" : "iWeigh";
+                    currentPart = part;
+                    updateResult();
+                    renderDealerQuestion();
+                    document.getElementById("part-search").value = "";
+                } else {
+                    resultDiv.style.display = "block";
+                    resultDiv.innerHTML = '<span class="result-label">Error:</span> No part found with that part number. Please try again.';
+                    dealerQuestionDiv.innerHTML = "";
+                    dealerQuestionDiv.style.display = "none";
+                    document.getElementById("part-search").value = "";
+                }
+            }
+        };
+        function findPart(answers) {
+            if (answers.systemType === "iWeigh") {
+                // iWeigh logic (existing)
+                if (answers.productType === "iWeighModule") {
+                    if (answers.airPorts === "NoAirPorts") return parts.find(p => p.partNumber === "503001");
+                    if (answers.airPorts === "1AirPort") return parts.find(p => p.partNumber === "503101");
+                    if (answers.airPorts === "2AirPorts") return parts.find(p => p.partNumber === "503201");
+                    if (answers.airPorts === "3AirPorts") return parts.find(p => p.partNumber === "503301");
+                } else if (answers.productType === "iWeighMaxxModule") {
+                    if (answers.airPorts === "NoAirPorts") return parts.find(p => p.partNumber === "504001");
+                    if (answers.airPorts === "1AirPort") return parts.find(p => p.partNumber === "504101");
+                    if (answers.airPorts === "2AirPorts") return parts.find(p => p.partNumber === "504201");
+                    if (answers.airPorts === "3AirPorts") return parts.find(p => p.partNumber === "504301");
+                } else if (answers.productType === "ScaleKit" && answers.vehicleType === "Trailer") {
+                    if (answers.trailerSuspension === "Mechanical") return parts.find(p => p.partNumber === "553002");
+                    if (answers.trailerSuspension === "AirSensor") {
+                        if (answers.trailerABS === "ABS") return parts.find(p => p.partNumber === "553102");
+                        if (answers.trailerABS === "NonABS") return parts.find(p => p.partNumber === "553103");
+                        if (answers.trailerABS === "LoadMaxx") return parts.find(p => p.partNumber === "554102");
+                    }
+                } else if (answers.productType === "ScaleKit" && answers.vehicleType === "Truck") {
+                    if (answers.driveSuspension === "AirDrive" && answers.steerType === "CalculatedSteer") {
+                        if (answers.heightControl === "Single" && answers.scaleType === "iWeigh") return parts.find(p => p.partNumber === "54300110");
+                        if (answers.heightControl === "Dual" && answers.scaleType === "iWeigh") return parts.find(p => p.partNumber === "54300120");
+                        if (answers.heightControl === "Single" && answers.scaleType === "iWeighMaxx") return parts.find(p => p.partNumber === "54400110");
+                        if (answers.heightControl === "Dual" && answers.scaleType === "iWeighMaxx") return parts.find(p => p.partNumber === "54400120");
+                    } else if (answers.driveSuspension === "AirDrive" && answers.steerType === "LeafSpringSteer") {
+                        if (answers.heightControl === "Single" && answers.bracketType === "Welded" && answers.scaleType === "iWeigh") return parts.find(p => p.partNumber === "54351110");
+                        if (answers.heightControl === "Dual" && answers.bracketType === "Welded" && answers.scaleType === "iWeigh") return parts.find(p => p.partNumber === "54351120");
+                        if (answers.heightControl === "Single" && answers.bracketType === "Welded" && answers.scaleType === "iWeighMaxx") return parts.find(p => p.partNumber === "54451110");
+                        if (answers.heightControl === "Dual" && answers.bracketType === "Welded" && answers.scaleType === "iWeighMaxx") return parts.find(p => p.partNumber === "54451120");
+                    } else if (answers.driveSuspension === "TRide" && answers.steerType === "LeafSpringSteer") {
+                        if (answers.bracketType === "Welded" && answers.scaleType === "iWeigh") return parts.find(p => p.partNumber === "54351512");
+                        if (answers.bracketType === "Welded" && answers.scaleType === "iWeighMaxx") return parts.find(p => p.partNumber === "54451512");
+                    } else if (answers.driveSuspension === "MackCamelback" && answers.steerType === "LeafSpringSteer") {
+                        if (answers.bracketType === "Welded" && answers.scaleType === "iWeigh") return parts.find(p => p.partNumber === "54351513");
+                        if (answers.bracketType === "Welded" && answers.scaleType === "iWeighMaxx") return parts.find(p => p.partNumber === "54451513");
+                    } else if (answers.driveSuspension === "DualWalkingBeam" && answers.steerType === "LeafSpringSteer") {
+                        if (answers.bracketType === "Welded" && answers.scaleType === "iWeigh") return parts.find(p => p.partNumber === "54351524");
+                        if (answers.bracketType === "Welded" && answers.scaleType === "iWeighMaxx") return parts.find(p => p.partNumber === "54451524");
+                    }
+                } else if (answers.productType === "Accessory") {
+                    if (answers.accessoryType === "AirLine") {
+                        if (answers.airLineLength === "10Feet") return parts.find(p => p.partNumber === "52110");
+                        if (answers.airLineLength === "15Feet") return parts.find(p => p.partNumber === "52115");
+                        if (answers.airLineLength === "25Feet") return parts.find(p => p.partNumber === "52125");
+                        if (answers.airLineLength === "30Feet") return parts.find(p => p.partNumber === "52130");
+                    } else if (answers.accessoryType === "AirKit") {
+                        return parts.find(p => p.partNumber === "52220");
+                    } else if (answers.accessoryType === "SensorKit") {
+                        if (answers.sensorKitType === "Trailer") return parts.find(p => p.partNumber === "52310");
+                        if (answers.sensorKitType === "Steer") {
+                            if (answers.steerSensorBracket === "Welded") return parts.find(p => p.partNumber === "52320");
+                            if (answers.steerSensorBracket === "WeldedMFS") return parts.find(p => p.partNumber === "52330");
+                        } else if (answers.sensorKitType === "DriveHendrickson") return parts.find(p => p.partNumber === "52340");
+                        else if (answers.sensorKitType === "DriveMack") return parts.find(p => p.partNumber === "52350");
+                        else if (answers.sensorKitType === "DriveTRide") return parts.find(p => p.partNumber === "52360");
+                    } else if (answers.accessoryType === "ExtensionCable") {
+                        if (answers.extensionCableType === "2Wire") return parts.find(p => p.partNumber === "52400");
+                        if (answers.extensionCableType === "MechanicalSensor") {
+                            if (answers.extensionCableLength === "10Feet") return parts.find(p => p.partNumber === "52410");
+                            if (answers.extensionCableLength === "15Feet") return parts.find(p => p.partNumber === "52415");
+                            if (answers.extensionCableLength === "25Feet") return parts.find(p => p.partNumber === "52425");
+                        }
+                    } else if (answers.accessoryType === "iWeighCableAdapter") {
+                        if (answers.cableAdapterSensors === "NoSensors" && answers.cableAdapterABS === "NoABS") return parts.find(p => p.partNumber === "52600");
+                        if (answers.cableAdapterSensors === "NoSensors" && answers.cableAdapterABS === "ABS") return parts.find(p => p.partNumber === "52603");
+                        if (answers.cableAdapterSensors === "1Sensor") return parts.find(p => p.partNumber === "52613");
+                        if (answers.cableAdapterSensors === "2Sensors") return parts.find(p => p.partNumber === "52623");
+                        if (answers.cableAdapterSensors === "3Sensors") return parts.find(p => p.partNumber === "52633");
+                        if (answers.cableAdapterSensors === "4Sensors") return parts.find(p => p.partNumber === "52643");
+                    } else if (answers.accessoryType === "PowerConnectorExtension") {
+                        if (answers.powerExtensionLength === "5Foot") {
+                            if (answers.powerExtensionSensors === "CalculatedSteer") return parts.find(p => p.partNumber === "527050");
+                            if (answers.powerExtensionSensors === "1Sensor") return parts.find(p => p.partNumber === "527051");
+                            if (answers.powerExtensionSensors === "2Sensors") return parts.find(p => p.partNumber === "527052");
+                            if (answers.powerExtensionSensors === "3Sensors") return parts.find(p => p.partNumber === "527053");
+                            if (answers.powerExtensionSensors === "4Sensors") return parts.find(p => p.partNumber === "527054");
+                        } else if (answers.powerExtensionLength === "15Foot") {
+                            if (answers.powerExtensionSensors === "CalculatedSteer") return parts.find(p => p.partNumber === "527150");
+                            if (answers.powerExtensionSensors === "1Sensor") return parts.find(p => p.partNumber === "527151");
+                            if (answers.powerExtensionSensors === "2Sensors") return parts.find(p => p.partNumber === "527152");
+                            if (answers.powerExtensionSensors === "3Sensors") return parts.find(p => p.partNumber === "527153");
+                            if (answers.powerExtensionSensors === "4Sensors") return parts.find(p => p.partNumber === "527154");
+                        } else if (answers.powerExtensionLength === "25Foot") {
+                            if (answers.powerExtensionSensors === "CalculatedSteer") return parts.find(p => p.partNumber === "527250");
+                            if (answers.powerExtensionSensors === "1Sensor") return parts.find(p => p.partNumber === "527251");
+                            if (answers.powerExtensionSensors === "2Sensors") return parts.find(p => p.partNumber === "527252");
+                            if (answers.powerExtensionSensors === "3Sensors") return parts.find(p => p.partNumber === "527253");
+                            if (answers.powerExtensionSensors === "4Sensors") return parts.find(p => p.partNumber === "527254");
+                        }
+                    } else if (answers.accessoryType === "ABSBreakout") {
+                        return parts.find(p => p.partNumber === "52720");
+                    } else if (answers.accessoryType === "CableTies") {
+                        return parts.find(p => p.partNumber === "52825");
+                    } else if (answers.accessoryType === "MountingKit") {
+                        if (answers.mountingKitType === "BracketHardware") return parts.find(p => p.partNumber === "52820");
+                        if (answers.mountingKitType === "HardwareOnly") return parts.find(p => p.partNumber === "52821");
+                    }
+                }
+            } else if (answers.systemType === "QuickWeigh") {
+                // QuickWeigh logic
+                if (answers.quickWeighType === "Scale") {
+                    if (answers.quickWeighScaleType === "CompleteKit") return parts.find(p => p.partNumber === "QW2");
+                    if (answers.quickWeighScaleType === "ModuleOnly") return parts.find(p => p.partNumber === "QW1");
+                } else if (answers.quickWeighType === "Accessory") {
+                    if (answers.quickWeighAccessoryType === "AirLineKit") return parts.find(p => p.partNumber === "QW A50");
+                    if (answers.quickWeighAccessoryType === "MountingBracket") return parts.find(p => p.partNumber === "QW A52");
+                    if (answers.quickWeighAccessoryType === "PowerCableExtension") return parts.find(p => p.partNumber === "QW A51");
+                    if (answers.quickWeighAccessoryType === "AirFittingsKit") return parts.find(p => p.partNumber === "QW A53");
+                    if (answers.quickWeighAccessoryType === "ABSBreakout") return parts.find(p => p.partNumber === "QW A54");
+                    if (answers.quickWeighAccessoryType === "MountingHardware") return parts.find(p => p.partNumber === "QW A55");
+                }
+            }
+            return null;
+        }
+        function renderDealerQuestion() {
+            const dealerQuestionDiv = document.getElementById("dealer-question");
+            dealerQuestionDiv.style.display = "block";
+            const isModuleOrScaleKit = currentPart && (
+                currentPart.partNumber.startsWith("503") ||
+                currentPart.partNumber.startsWith("504") ||
+                currentPart.partNumber.startsWith("543") ||
+                currentPart.partNumber.startsWith("544")
+            );
+            const isTruckScaleKit = isModuleOrScaleKit && answers.vehicleType === "Truck" && 
+                (currentPart.partNumber.startsWith("543") || currentPart.partNumber.startsWith("544"));
+            const isTruckLeafSpringOrWalkingBeam = isTruckScaleKit && 
+                (answers.driveSuspension === "TRide" || answers.driveSuspension === "DualWalkingBeam");
+            dealerQuestionDiv.innerHTML = `
+                <div class="question-group">
+                    <div class="question-column">
+                        <div class="question">Are you a dealer?</div>
+                        <div class="option">
+                            <input type="radio" name="dealer" value="yes" id="dealer_yes">
+                            <label for="dealer_yes">Yes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="dealer" value="no" id="dealer_no">
+                            <label for="dealer_no">No</label>
+                        </div>
+                    </div>
+                    ${isTruckScaleKit ? `
+                    <div class="question-column">
+                        <div class="question">Add mounting hardware?</div>
+                        <div class="option">
+                            <input type="radio" name="mounting" value="yes" id="mounting_yes">
+                            <label for="mounting_yes">Yes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="mounting" value="no" id="mounting_no">
+                            <label for="mounting_no">No</label>
+                        </div>
+                    </div>
+                    ${isTruckLeafSpringOrWalkingBeam ? `
+                    <div class="question-column">
+                        <div class="question">Add Install Jig? (reusable)</div>
+                        <div class="option">
+                            <input type="radio" name="installJig" value="yes" id="installJig_yes">
+                            <label for="installJig_yes">Yes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="installJig" value="no" id="installJig_no">
+                            <label for="installJig_no">No</label>
+                        </div>
+                    </div>
+                    ` : ''}
+                    ` : ''}
+                </div>
+                <button id="dealer_submit" disabled>Submit</button>
+                <div id="pin-input"></div>
+                <div id="pin-error"></div>
+            `;
+            const submitButton = document.getElementById("dealer_submit");
+            dealerQuestionDiv.querySelectorAll(`input[name="dealer"]${isTruckScaleKit ? ', input[name="mounting"]' : ''}${isTruckLeafSpringOrWalkingBeam ? ', input[name="installJig"]' : ''}`).forEach(input => {
+                input.addEventListener("change", () => {
+                    const dealerSelected = document.querySelector(`input[name="dealer"]:checked`);
+                    const mountingSelected = isTruckScaleKit ? document.querySelector(`input[name="mounting"]:checked`) : true;
+                    const installJigSelected = isTruckLeafSpringOrWalkingBeam ? document.querySelector(`input[name="installJig"]:checked`) : true;
+                    submitButton.disabled = !(dealerSelected && mountingSelected && installJigSelected);
+                });
+            });
+            submitButton.onclick = () => {
+                const dealerSelected = document.querySelector(`input[name="dealer"]:checked`);
+                const mountingSelected = isTruckScaleKit ? document.querySelector(`input[name="mounting"]:checked`) : null;
+                const installJigSelected = isTruckLeafSpringOrWalkingBeam ? document.querySelector(`input[name="installJig"]:checked`) : null;
+                if (dealerSelected && (!isTruckScaleKit || mountingSelected) && (!isTruckLeafSpringOrWalkingBeam || installJigSelected)) {
+                    isDealerSelected = dealerSelected.value === "yes";
+                    answers.mountingHardware = isTruckScaleKit ? mountingSelected.value === "yes" : false;
+                    answers.installJig = isTruckLeafSpringOrWalkingBeam ? installJigSelected.value === "yes" : false;
+                    answerHistory.push({ id: "dealer", value: isDealerSelected });
+                    if (isDealerSelected) {
+                        renderPinInput();
+                    } else {
+                        isDealer = false;
+                        dealerDiscount = 0.75;
+                        document.getElementById("pin-input").innerHTML = "";
+                        document.getElementById("pin-error").innerHTML = "";
+                        updateResult();
+                    }
+                }
+            };
+        }
+        function renderPinInput() {
+            const pinInputDiv = document.getElementById("pin-input");
+            pinInputDiv.innerHTML = `
+                <div class="question">Enter 4-digit Dealer PIN:</div>
+                <input type="password" id="pin" placeholder="Enter PIN" maxlength="4">
+                <button id="pin_submit">Submit PIN</button>
+            `;
+            const pinSubmitButton = document.getElementById("pin_submit");
+            pinSubmitButton.onclick = () => {
+                const pin = document.getElementById("pin").value;
+                if (correctPins.includes(pin)) {
+                    isDealer = true;
+                    // Determine discount based on PIN and part number
+                    if (pin === "1697" && currentPart && currentPart.partNumber.startsWith("Q")) {
+                        dealerDiscount = 0.675; // 32.5% discount for QuickWeigh parts starting with 'Q' when PIN is 1697
+                    } else {
+                        dealerDiscount = pin === "5800" ? 0.60 : pin === "1697" ? 0.65 : pin === "1804" ? 0.70 : pin === "1350" ? 0.75 : 0.90; // 40% off for 5800, 35% off for 1697 (non-QuickWeigh), 30% off for 1804, 25% off for 1350, 10% off for 8900
+                    }
+                    document.getElementById("pin-error").innerHTML = "";
+                    document.getElementById("pin-input").innerHTML = '<div id="pin-success">Thank You. Above is your Dealer Pricing</div>';
+                    answerHistory.push({ id: "pin", value: "correct" });
+                    updateResult();
+                } else {
+                    isDealer = false;
+                    dealerDiscount = 0.75;
+                    document.getElementById("pin-error").innerHTML = "Incorrect. If you are a dealer, call Air-Weigh at 888-431-3123 for access to Dealer Pricing";
+                    document.getElementById("pin-input").innerHTML = `
+                        <div class="question">Enter 4-digit Dealer PIN:</div>
+                        <input type="password" id="pin" placeholder="Enter PIN" maxlength="4">
+                        <button id="pin_submit">Submit PIN</button>
+                    `;
+                    answerHistory.push({ id: "pin", value: "incorrect" });
+                    const newPinSubmitButton = document.getElementById("pin_submit");
+                    newPinSubmitButton.onclick = pinSubmitButton.onclick;
+                    updateResult();
+                }
+            };
+        }
+        function displayPart(partNumber) {
+            const questionnaire = document.getElementById("questionnaire");
+            const resultDiv = document.getElementById("result");
+            const dealerQuestionDiv = document.getElementById("dealer-question");
+            const backButton = document.getElementById("back-button");
+            const part = parts.find(p => p.partNumber.toLowerCase() === partNumber.toLowerCase());
+            if (part) {
+                questionnaire.innerHTML = "";
+                answers = { mountingHardware: false, installJig: false };
+                answerHistory = [];
+                isDealer = false;
+                dealerDiscount = 0.75;
+                isDealerSelected = null;
+                systemType = part.partNumber.startsWith("QW") ? "QuickWeigh" : "iWeigh";
+                currentPart = part;
+                updateResult();
+                renderDealerQuestion();
+                backButton.disabled = true;
+            } else {
+                resultDiv.style.display = "block";
+                resultDiv.innerHTML = '<span class="result-label">Error:</span> No part found with that part number. Please try again.';
+                dealerQuestionDiv.innerHTML = "";
+                dealerQuestionDiv.style.display = "none";
+                backButton.disabled = true;
+            }
+        }
+        function updateResult() {
+            const resultDiv = document.getElementById("result");
+            resultDiv.style.display = "block";
+            const isModuleOrScaleKit = currentPart && (
+                currentPart.partNumber.startsWith("503") ||
+                currentPart.partNumber.startsWith("504") ||
+                currentPart.partNumber.startsWith("543") ||
+                currentPart.partNumber.startsWith("544")
+            );
+            const isTruckScaleKit = isModuleOrScaleKit && answers.vehicleType === "Truck" && 
+                (currentPart.partNumber.startsWith("543") || currentPart.partNumber.startsWith("544"));
+            const isTruckLeafSpringOrWalkingBeam = isTruckScaleKit && 
+                (answers.driveSuspension === "TRide" || answers.driveSuspension === "DualWalkingBeam");
+            const mountingKit = parts.find(p => p.partNumber === "52820");
+            const mountingKitListPrice = mountingKit ? mountingKit.price.toFixed(2) : "49.00";
+            const mountingKitDealerPrice = mountingKit ? (mountingKit.price * dealerDiscount).toFixed(2) : (49.00 * dealerDiscount).toFixed(2);
+            const installJigPartNumber = answers.driveSuspension === "TRide" ? "111-0024" : "111-0023";
+            const installJig = isTruckLeafSpringOrWalkingBeam ? parts.find(p => p.partNumber === installJigPartNumber) : null;
+            const installJigListPrice = installJig ? installJig.price.toFixed(2) : "86.00";
+            const installJigDealerPrice = installJig ? (installJig.price * dealerDiscount).toFixed(2) : (86.00 * dealerDiscount).toFixed(2);
+            if (currentPart && isDealerSelected !== null) {
+                let partNumbers = [currentPart.partNumber];
+                let descriptions = [`• ${currentPart.description}`];
+                let listPrices = [currentPart.price.toFixed(2)];
+                let dealerPrices = [(currentPart.price * dealerDiscount).toFixed(2)];
+                if (isTruckScaleKit && answers.mountingHardware) {
+                    partNumbers.push("52820");
+                    descriptions.push(`• Mounting Kit Description: ${mountingKit.description}`);
+                    listPrices.push(mountingKitListPrice);
+                    dealerPrices.push(mountingKitDealerPrice);
+                }
+                if (isTruckLeafSpringOrWalkingBeam && answers.installJig) {
+                    partNumbers.push(installJigPartNumber);
+                    descriptions.push(`• Install Jig Description: ${installJig.description}`);
+                    listPrices.push(installJigListPrice);
+                    dealerPrices.push(installJigDealerPrice);
+                }
+                let resultHTML = `
+                    <span class="result-label">Result:</span><br>
+                    <span class="result-label">Part Number${partNumbers.length > 1 ? 's' : ''}:</span> ${partNumbers.join(" & ")}<br>
+                    <span class="result-label">Description${descriptions.length > 1 ? 's' : ''}:</span><br>${descriptions.join("<br>")}
+                `;
+                if (isDealer) {
+                    const totalListPrice = listPrices.reduce((sum, price) => sum + parseFloat(price), 0).toFixed(2);
+                    const totalDealerPrice = dealerPrices.reduce((sum, price) => sum + parseFloat(price), 0).toFixed(2);
+                    resultHTML += `<br><span class="result-label">List Price${listPrices.length > 1 ? 's' : ''}:</span> $${listPrices.join(" & $")}`;
+                    if (listPrices.length > 1) {
+                        resultHTML += `<br><span class="result-label">Total List Price:</span> $${totalListPrice}`;
+                    }
+                    resultHTML += `<br><span class="result-label">Dealer Price${dealerPrices.length > 1 ? 's' : ''}:</span> $${dealerPrices.join(" & $")}`;
+                    if (dealerPrices.length > 1) {
+                        resultHTML += `<br><span class="result-label">Total Dealer Price:</span> $${totalDealerPrice}`;
+                    }
+                } else {
+                    const totalListPrice = listPrices.reduce((sum, price) => sum + parseFloat(price), 0).toFixed(2);
+                    resultHTML += `<br><span class="result-label">List Price${listPrices.length > 1 ? 's' : ''}:</span> $${listPrices.join(" & $")}`;
+                    if (listPrices.length > 1) {
+                        resultHTML += `<br><span class="result-label">Total List Price:</span> $${totalListPrice}`;
+                    }
+                }
+                resultDiv.innerHTML = resultHTML;
+            } else if (currentPart) {
+                const isQuickWeigh = currentPart.partNumber.startsWith("QW");
+                resultDiv.innerHTML = `
+                    <span class="result-label">Result:</span><br>
+                    <span class="result-label">Part Number:</span> ${currentPart.partNumber}<br>
+                    <span class="result-label">Description:</span><br>• ${currentPart.description}<br>
+                    <em>Please answer the dealer ${isModuleOrScaleKit && !isQuickWeigh ? 'and mounting hardware ' : ''}${isTruckLeafSpringOrWalkingBeam ? 'and install jig ' : ''}question${(isModuleOrScaleKit && !isQuickWeigh) || isTruckLeafSpringOrWalkingBeam ? 's' : ''} to view pricing.</em>
+                `;
+            }
+        }
+        function renderQuestion() {
+            const questionnaire = document.getElementById("questionnaire");
+            const resultDiv = document.getElementById("result");
+            const dealerQuestionDiv = document.getElementById("dealer-question");
+            const backButton = document.getElementById("back-button");
+            questionnaire.innerHTML = "";
+            resultDiv.innerHTML = "";
+            resultDiv.style.display = "none";
+            dealerQuestionDiv.innerHTML = "";
+            dealerQuestionDiv.style.display = "none";
+            isDealer = false;
+            dealerDiscount = 0.75;
+            isDealerSelected = null;
+            currentPart = null;
+            const question = questions.find(q => !answers[q.id] && (!q.condition || q.condition(answers)));
+            // Enable or disable the back button based on whether there are previous answers
+            backButton.disabled = answerHistory.length === 0;
+            if (!question) {
+                currentPart = findPart(answers);
+                if (currentPart) {
+                    systemType = answers.systemType;
+                    updateResult();
+                    renderDealerQuestion();
+                } else {
+                    resultDiv.style.display = "block";
+                    resultDiv.innerHTML = '<span class="result-label">Error:</span> No matching part found. Configuration does not exist. Please try again.';
+                }
+                return;
+            }
+            if (question.options.length === 1) {
+                answers[question.id] = question.options[0].value;
+                answerHistory.push({ id: question.id, value: question.options[0].value });
+                renderQuestion();
+                return;
+            }
+            const questionDiv = document.createElement("div");
+            questionDiv.className = "question-container";
+            questionDiv.innerHTML = `<div class="question">${question.text}</div>`;
+            question.options.forEach(option => {
+                const optionDiv = document.createElement("div");
+                optionDiv.className = "option";
+                optionDiv.innerHTML = `
+                    <input type="radio" name="question_${question.id}" value="${option.value}" id="${option.value}">
+                    <label for="${option.value}">${option.text}</label>
+                `;
+                questionDiv.appendChild(optionDiv);
+            });
+            const submitButton = document.createElement("button");
+            submitButton.textContent = "Next";
+            submitButton.disabled = true;
+            submitButton.onclick = () => {
+                const selected = document.querySelector(`input[name="question_${question.id}"]:checked`);
+                if (selected) {
+                    answers[question.id] = selected.value;
+                    answerHistory.push({ id: question.id, value: selected.value });
+                    renderQuestion();
+                }
+            };
+            questionDiv.appendChild(submitButton);
+            questionDiv.querySelectorAll(`input[name="question_${question.id}"]`).forEach(input => {
+                input.addEventListener("change", () => {
+                    submitButton.disabled = false;
+                });
+            });
+            questionnaire.appendChild(questionDiv);
+        }
+        function goBack() {
+            if (answerHistory.length > 0) {
+                const lastAnswer = answerHistory.pop();
+                if (lastAnswer.id === "pin") {
+                    isDealer = false;
+                    dealerDiscount = 0.75;
+                    renderDealerQuestion();
+                } else if (lastAnswer.id === "dealer") {
+                    isDealerSelected = null;
+                    answers.mountingHardware = false;
+                    answers.installJig = false;
+                    renderQuestion();
+                } else {
+                    delete answers[lastAnswer.id];
+                    renderQuestion();
+                }
+            }
+        }
+        function resetQuestionnaire() {
+            answers = { mountingHardware: false, installJig: false };
+            answerHistory = [];
+            isDealer = false;
+            dealerDiscount = 0.75;
+            isDealerSelected = null;
+            systemType = null;
+            currentPart = null;
+            renderQuestion();
+        }
+        document.getElementById("reset-button").onclick = resetQuestionnaire;
+        document.getElementById("back-button").onclick = goBack;
+        renderQuestion();
+    </script>
+</body>
+</html>
